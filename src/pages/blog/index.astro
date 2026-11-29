@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../lib/data';
+
+const title = `博客 Blog｜${site.name.zh} ${site.name.en}`;
+const description = `关于免疫学、生物信息与科研方法的中文短文。`;
+---
+
+<BaseLayout lang="zh" title={title} description={description} pathZh="/blog/" pathEn="/en/blog/">
+  <div class="page-head">
+    <h1>博客</h1>
+    <p class="lead">关于免疫学、生物信息与科研方法的短文。</p>
+  </div>
+
+  <section>
+    <div class="prose">
+      <p style="color: var(--ink-2)">
+        还没有文章。第一篇通常是「为什么开始写」，或者一篇近期读文献的笔记——你把 Markdown
+        丢进 <code>inbox/</code>，剩下的我来。
+      </p>
+      <p style="color: var(--ink-3); font-size: 14px; margin-top: 32px">
+        博客引擎与 RSS 会随第一篇文章一起上线。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

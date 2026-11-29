@@ -1,0 +1,590 @@
+/* ============================================================
+   设计变量
+   ============================================================ */
+:root {
+  --bg: #ffffff;
+  --bg-soft: #fafafa;
+  --ink: #14161a;
+  --ink-2: #4a4f57;
+  --ink-3: #6b7280;
+  --rule: #e5e7eb;
+  --accent: #9b2c2c;
+  --accent-soft: #f6eceb;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC",
+    sans-serif;
+  --font-display: Georgia, "Times New Roman", "Songti SC", "Source Han Serif SC", serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 68ch;
+  --page: 940px;
+  --pad: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --bg-soft: #15181d;
+    --ink: #e9eaec;
+    --ink-2: #b6bac1;
+    --ink-3: #8b9199;
+    --rule: #24272d;
+    --accent: #e08585;
+    --accent-soft: #2a1d1d;
+  }
+}
+
+/* ============================================================
+   基础
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--ink-3);
+}
+
+a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 56px 0;
+}
+
+/* ============================================================
+   容器与节奏
+   ============================================================ */
+.wrap {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.prose {
+  max-width: var(--measure);
+}
+
+section {
+  margin-top: 56px;
+}
+
+/* ============================================================
+   页头 / 导航
+   ============================================================ */
+.site-head {
+  border-bottom: 1px solid var(--rule);
+  padding: 20px 0;
+}
+
+.site-head .wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: 0.01em;
+}
+
+.brand .brand-cn {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 16px;
+  margin-right: 8px;
+}
+
+nav {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.lang-switch {
+  border-left: 1px solid var(--rule);
+  padding-left: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   首页名片
+   ============================================================ */
+.hero {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 32px;
+  align-items: start;
+  padding: 56px 0 8px;
+}
+
+.hero-photo {
+  width: 132px;
+  height: 132px;
+  object-fit: cover;
+  border-radius: 4px;
+  filter: grayscale(0.15);
+}
+
+.hero h1 {
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  font-size: 42px;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+.hero .h1-cn {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--ink-3);
+  letter-spacing: 0.14em;
+  margin: 0 0 14px;
+}
+
+.hero .role {
+  font-size: 16px;
+  color: var(--ink);
+  margin: 0 0 4px;
+  font-weight: 500;
+}
+
+.hero .affiliation {
+  font-size: 15px;
+  color: var(--ink-2);
+  margin: 0 0 16px;
+}
+
+.hero .tagline {
+  font-size: 16px;
+  color: var(--ink-2);
+  margin: 0;
+  max-width: 52ch;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.contact-row .sep {
+  color: var(--rule);
+}
+
+/* ============================================================
+   页面标题
+   ============================================================ */
+.page-head {
+  padding-top: 56px;
+  margin-bottom: 4px;
+}
+
+.page-head h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.page-head .lead {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 15px;
+  max-width: 62ch;
+}
+
+.list-block {
+  margin-top: 36px;
+  border-top: 1px solid var(--rule);
+}
+
+.list-block .pub:first-child {
+  padding-top: 20px;
+}
+
+/* ============================================================
+   小节标题
+   ============================================================ */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 10px;
+  margin-bottom: 26px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.section-head .more {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+/* ============================================================
+   论文条目
+   ============================================================ */
+.publist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pub {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pub:first-child {
+  padding-top: 0;
+}
+
+.pub:last-child {
+  border-bottom: 0;
+}
+
+.pub-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pub-journal {
+  color: var(--accent);
+  font-style: italic;
+  font-family: var(--font-display);
+  font-size: 15px;
+  text-transform: none;
+}
+
+.pub-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.45;
+  margin: 0 0 6px;
+  font-weight: 400;
+}
+
+.pub-gloss {
+  font-size: 14px;
+  color: var(--ink-3);
+  margin: 0 0 8px;
+}
+
+.pub-note {
+  font-size: 13px;
+  color: var(--ink-3);
+  margin: 6px 0 0;
+}
+
+.pub-links {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.pub-links a {
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--rule);
+}
+
+.pub-links a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+/* 徽标 */
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  padding: 4px 7px;
+  border-radius: 2px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.badge-quiet {
+  border-color: var(--rule);
+  color: var(--ink-3);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+/* ============================================================
+   CV 条目
+   ============================================================ */
+.cv-block {
+  margin-top: 44px;
+}
+
+.cv-block:first-of-type {
+  margin-top: 0;
+}
+
+.cv-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.cv-row:last-child {
+  border-bottom: 0;
+}
+
+.cv-date {
+  font-size: 14px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  padding-top: 1px;
+  white-space: nowrap;
+}
+
+.cv-main p {
+  margin: 0;
+}
+
+.cv-org {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.cv-sub {
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.cv-honor {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 20px;
+  padding: 9px 0;
+  font-size: 15px;
+}
+
+.cv-honor .when {
+  color: var(--ink-3);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   统计条
+   ============================================================ */
+.stats {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding: 22px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-top: 40px;
+}
+
+.stat b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.stat span {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* ============================================================
+   页脚
+   ============================================================ */
+.site-foot {
+  border-top: 1px solid var(--rule);
+  margin-top: 80px;
+  padding: 28px 0 48px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.site-foot .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   邮箱反爬按钮
+   ============================================================ */
+.email-reveal {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--ink-2);
+  cursor: pointer;
+  border-bottom: 1px dashed var(--ink-3);
+}
+
+.email-reveal:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ============================================================
+   打印（中文 CV 用浏览器直接导出 PDF）
+   ============================================================ */
+@media print {
+  :root {
+    --ink: #000;
+    --ink-2: #333;
+    --ink-3: #555;
+    --rule: #ccc;
+    --accent: #000;
+    --bg: #fff;
+  }
+
+  .site-head,
+  .site-foot,
+  .contact-row,
+  .lang-switch,
+  .pub-links,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  section {
+    margin-top: 20px;
+    break-inside: avoid;
+  }
+
+  .cv-row,
+  .pub {
+    break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width: 680px) {
+  body {
+    font-size: 16px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-top: 32px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .cv-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .cv-honor {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .stats {
+    gap: 24px;
+  }
+
+  nav {
+    gap: 16px;
+  }
+}

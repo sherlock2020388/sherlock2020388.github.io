@@ -1,0 +1,57 @@
+---
+import type { Publication } from '../lib/data';
+
+interface Props {
+  pub: Publication;
+  lang: 'zh' | 'en';
+}
+
+const { pub, lang } = Astro.props;
+const isZh = lang === 'zh';
+
+const cnNumbers = [
+  '一', '二', '三', '四', '五', '六', '七', '八', '九', '十',
+  '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
+];
+const cn = (n: number) => cnNumbers[n - 1] ?? String(n);
+
+const roleLabel =
+  pub.authorship === 'cofirst'
+    ? isZh
+      ? `共同第一作者（第${cn(pub.rank)}位）`
+      : `Co-first author (rank ${pub.rank})`
+    : isZh
+      ? `第${cn(pub.rank)}作者`
+      : `Author ${pub.rank}`;
+
+// 页码区间用 en dash，符合期刊引用惯例
+const pageRange = pub.pages.replace(/^(\d+)-(\d+)$/, '$1–$2');
+
+const citation = pub.volume
+  ? `${pub.journal_short}. ${pub.year};${pub.volume}${pub.issue ? `(${pub.issue})` : ''}:${pageRange}`
+  : `${pub.journal_short}. ${pub.year}; doi:${pub.doi}`;
+---
+
+<li class="pub">
+  <div class="pub-meta">
+    <span class="pub-journal">{pub.journal}</span>
+    <span>{pub.year}</span>
+    <span>{roleLabel}</span>
+    {pub.cover && <span class="badge badge-quiet">{isZh ? '封面论文' : 'Cover article'}</span>}
+  </div>
+
+  <h3 class="pub-title">
+    <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer">{pub.title}</a>
+  </h3>
+
+  {pub.zh_gloss && <p class="pub-gloss">{pub.zh_gloss}</p>}
+
+  <div class="pub-links">
+    <span style="color: var(--ink-3)">{citation}</span>
+    <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer">DOI</a>
+  </div>
+
+  {((isZh && pub.note_zh) || (!isZh && pub.note_en)) && (
+    <p class="pub-note">{isZh ? pub.note_zh : pub.note_en}</p>
+  )}
+</li>

@@ -1,0 +1,32 @@
+# 站点身份信息。改这里，全站生效。
+name:
+  zh: 张昕
+  en: Zhang Xin
+
+role:
+  zh: 博士后 · 系统生物医学博士
+  en: Postdoctoral Researcher · PhD in Systems Biomedicine
+
+affiliation:
+  zh: 中国科学院计算技术研究所（博士后流动站）· 宁波市第二医院（博士后工作站）
+  en: Institute of Computing Technology, Chinese Academy of Sciences · Ningbo No.2 Hospital
+
+tagline:
+  zh: 免疫炎症调控机制 · 生物信息大数据整合分析
+  en: Mechanisms of immune-inflammatory regulation · Integrative analysis of biomedical big data
+
+location:
+  zh: 北京 · 宁波
+  en: Beijing · Ningbo, China
+
+photo: /images/avatar.jpg
+
+# 邮箱反爬：拆成两段，由页面构建时做 base64，浏览器端点击才组装。
+# 换邮箱只改这两行。
+email:
+  user: "18830053918"
+  domain: "163.com"
+
+links:
+  - label: GitHub
+    url: https://github.com/sherlock2020388

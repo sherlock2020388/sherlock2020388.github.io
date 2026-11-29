@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.astro/
+.npm-cache/
+.DS_Store
+Thumbs.db
+*.log
+
+# 本地原始资料，不进版本库
+inbox/
+01.papers/
+02.ZX-CV/
+03.blog/
+04.photo/
+
+# 本地截图与浏览器临时配置
+.shots/
+.edge-profile/

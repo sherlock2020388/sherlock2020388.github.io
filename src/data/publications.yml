@@ -1,0 +1,197 @@
+# 论文数据：全站唯一真相源。
+# 首页代表作、Publications 页、CV 页、导出的 .bib 全部从这里渲染。
+#
+# id      对应本地 01.papers/ 下的文件夹前缀（A17 / A19 / A21）
+# authorship  cofirst = 共同第一作者（rank 为共一中的排序）
+#             coauthor = 其他作者（rank 为总作者位次）
+# cover   true = 期刊封面论文
+
+- id: A17
+  year: 2024
+  journal: Cancer Immunology Research
+  journal_short: Cancer Immunol Res
+  title: "CD36+ pro-inflammatory macrophages interact with ZCCHC12+ tumor cells in papillary thyroid cancer promoting tumor progression and recurrence"
+  volume: "12"
+  issue: "11"
+  pages: "1621-1639"
+  doi: "10.1158/2326-6066.cir-23-1047"
+  authorship: cofirst
+  rank: 1
+  zh_gloss: CD36⁺ 促炎巨噬细胞与 ZCCHC12⁺ 肿瘤细胞相互作用，促进甲状腺乳头状癌的进展和复发
+
+- id: A19
+  year: 2026
+  journal: Molecular Therapy
+  journal_short: Mol Ther
+  title: "The phosphatase DUSP2 constrains lymphoid remodeling and immunotherapy response in lung squamous carcinoma"
+  volume: "34"
+  issue: "7"
+  pages: "4279-4298"
+  doi: "10.1016/j.ymthe.2026.03.022"
+  authorship: cofirst
+  rank: 2
+  zh_gloss: 磷酸酶 DUSP2 限制肺鳞癌的淋巴重塑与免疫治疗反应
+
+- id: A21
+  year: 2025
+  journal: European Journal of Immunology
+  journal_short: Eur J Immunol
+  title: "Epigenetic Regulation of CD8+ Effector T Cell Differentiation by PDCD5"
+  volume: "55"
+  issue: "3"
+  pages: "e202451388"
+  doi: "10.1002/eji.202451388"
+  authorship: cofirst
+  rank: 2
+  zh_gloss: PDCD5 对 CD8⁺ 效应 T 细胞分化的表观遗传调控
+  note_zh: Wiley 以文章编号 e202451388 代替传统页码
+  note_en: Wiley uses article number e202451388 instead of page ranges
+
+- id: A01
+  year: 2022
+  journal: Nature Communications
+  journal_short: Nat Commun
+  title: "Mutant RIG-I enhances cancer-related inflammation through activation of circRIG-I signaling"
+  volume: "13"
+  issue: "1"
+  pages: "7096"
+  doi: "10.1038/s41467-022-34885-3"
+  authorship: coauthor
+  rank: 2
+
+- id: A02
+  year: 2023
+  journal: Cell Reports
+  journal_short: Cell Rep
+  title: "PTIR1 acts as an isoform of DDX58 and promotes tumor immune resistance through activation of UCHL5"
+  volume: "42"
+  issue: "11"
+  pages: "113388"
+  doi: "10.1016/j.celrep.2023.113388"
+  authorship: coauthor
+  rank: 2
+
+- id: A03
+  year: 2024
+  journal: Nature Chemical Biology
+  journal_short: Nat Chem Biol
+  title: "RNA-binding protein PTENα blocks RIG-I activation to prevent viral inflammation"
+  volume: "20"
+  issue: "10"
+  pages: "1317-1328"
+  doi: "10.1038/s41589-024-01621-5"
+  authorship: coauthor
+  rank: 3
+
+- id: A04
+  year: 2023
+  journal: Advanced Science
+  journal_short: Adv Sci
+  title: "Loss of RPA1 impairs peripheral T cell homeostasis and exacerbates inflammatory damage through triggering T cell necroptosis"
+  volume: "10"
+  issue: "11"
+  pages: "2206344"
+  doi: "10.1002/advs.202206344"
+  authorship: coauthor
+  rank: 2
+  cover: true
+  note_zh: 选为期刊封面
+  note_en: Selected as journal cover
+
+- id: A05
+  year: 2023
+  journal: Cell Death & Disease
+  journal_short: Cell Death Dis
+  title: "Critical role of VHL/BICD2/STAT1 axis in crystal-associated kidney disease"
+  volume: "14"
+  issue: "10"
+  pages: "680"
+  doi: "10.1038/s41419-023-06185-1"
+  authorship: coauthor
+  rank: 4
+
+- id: A06
+  year: 2022
+  journal: The FASEB Journal
+  journal_short: FASEB J
+  title: "E3 ubiquitin ligase NEURL3 promotes innate antiviral response through catalyzing K63-linked ubiquitination of IRF7"
+  volume: "36"
+  issue: "8"
+  pages: "e22409"
+  doi: "10.1096/fj.202200316r"
+  authorship: coauthor
+  rank: 2
+
+- id: A07
+  year: 2025
+  journal: Nature Communications
+  journal_short: Nat Commun
+  title: "Charged substrate treatment enhances T cell mediated cancer immunotherapy"
+  volume: "16"
+  issue: "1"
+  pages: "1585"
+  doi: "10.1038/s41467-025-56858-y"
+  authorship: coauthor
+  rank: 5
+
+- id: A08
+  year: 2021
+  journal: Nature Communications
+  journal_short: Nat Commun
+  title: "PTENα functions as an immune suppressor and promotes immune resistance in PTEN-mutant cancer"
+  volume: "12"
+  issue: "1"
+  pages: "5147"
+  doi: "10.1038/s41467-021-25417-6"
+  authorship: coauthor
+  rank: 8
+
+- id: A09
+  year: 2025
+  journal: JHEP Reports
+  journal_short: JHEP Rep
+  title: "Identification of a cancer stem cell-like subpopulation that promotes HCC metastasis"
+  volume: "7"
+  issue: "5"
+  pages: "101302"
+  doi: "10.1016/j.jhepr.2024.101302"
+  authorship: coauthor
+  rank: 10
+
+- id: A10
+  year: 2023
+  journal: Advanced Science
+  journal_short: Adv Sci
+  title: "The deubiquitinase OTUD1 suppresses secretory neutrophil polarization and ameliorates immunopathology of periodontitis"
+  volume: "10"
+  issue: "30"
+  pages: "2303207"
+  doi: "10.1002/advs.202303207"
+  authorship: coauthor
+  rank: 11
+
+- id: A11
+  year: 2026
+  journal: Gut
+  journal_short: Gut
+  title: "Activation of the KPNA2-mediated nuclear import of PPARα by KIF13B mitigates alcohol-associated liver steatosis"
+  volume: ""
+  issue: ""
+  pages: "gutjnl-2026-339656"
+  doi: "10.1136/gutjnl-2026-339656"
+  authorship: coauthor
+  rank: 5
+  note_zh: 在线预发表（2026-08-21），卷期待分配
+  note_en: Epub ahead of print (21 Aug 2026); volume/issue pending
+
+- id: A12
+  year: 2026
+  journal: Nature Communications
+  journal_short: Nat Commun
+  title: "Splenic macrophage-B cell axis drives systemic autoimmune-like pathology in Cerebral Malaria"
+  volume: "17"
+  issue: "1"
+  pages: "8040"
+  doi: "10.1038/s41467-026-74882-4"
+  authorship: coauthor
+  rank: 3

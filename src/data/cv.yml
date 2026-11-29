@@ -1,0 +1,97 @@
+# CV 数据。论文不写在这里——它们来自 publications.yml，避免两处维护。
+education:
+  - period: 2020.09 – 2025.07
+    org:
+      zh: 北京大学
+      en: Peking University
+    field:
+      zh: 系统生物医学
+      en: Systems Biomedicine
+    degree:
+      zh: 理学博士
+      en: PhD
+  - period: 2016.09 – 2020.07
+    org:
+      zh: 河北工业大学
+      en: Hebei University of Technology
+    field:
+      zh: 生物工程
+      en: Bioengineering
+    degree:
+      zh: 工学学士
+      en: BEng
+
+experience:
+  - period: 2025.09 – 至今
+    period_en: 2025.09 – present
+    org:
+      zh: 中国科学院计算技术研究所（博士后流动站）· 宁波市第二医院（博士后工作站）
+      en: Institute of Computing Technology, Chinese Academy of Sciences (postdoctoral station) · Ningbo No.2 Hospital (postdoctoral work station)
+    field:
+      zh: 计算机科学与技术
+      en: Computer Science and Technology
+    role:
+      zh: 博士后
+      en: Postdoctoral Researcher
+
+honors:
+  - year: 2023–2024
+    text:
+      zh: 国家奖学金
+      en: National Scholarship
+  - year: 2023–2024
+    text:
+      zh: 北京大学三好学生标兵
+      en: Peking University Merit Student Model (highest university-level honor)
+  - year: "2023"
+    text:
+      zh: 猛犸杯国际生命科学数据创新大赛优秀奖
+      en: Excellence Award, Mammoth Cup International Life Science Data Innovation Competition
+  - year: 2022–2023
+    text:
+      zh: 北京大学三好学生
+      en: Peking University Merit Student
+  - year: 2020–2021
+    text:
+      zh: 国家一等学业奖学金
+      en: National First-Class Academic Scholarship
+  - year: 2021–2022
+    text:
+      zh: 国家二等学业奖学金
+      en: National Second-Class Academic Scholarship
+  - year: 2022–2023
+    text:
+      zh: 北京大学优秀医学生三等奖学金
+      en: Third-Class Scholarship for Outstanding Medical Students, Peking University
+  - year: "2023"
+    text:
+      zh: 中国病理生理学会学术年会优秀壁报奖
+      en: Excellent Poster Award, Annual Meeting of the Chinese Association of Pathophysiology
+
+talks:
+  - date: "2024.10"
+    title:
+      zh: 甲状腺癌免疫微环境的研究
+      en: The immune microenvironment of thyroid cancer
+    venue:
+      zh: 第十六届全国免疫学学术大会
+      en: 16th National Congress of Immunology
+    location:
+      zh: 杭州国际博览中心
+      en: Hangzhou International Expo Center
+    kind:
+      zh: 口头报告
+      en: Oral presentation
+  - date: "2024.08"
+    title:
+      zh: 甲状腺癌免疫微环境的研究
+      en: The immune microenvironment of thyroid cancer
+    venue:
+      zh: 北京大学人民医院「临床免疫前沿暨跨学科论坛」全国博士生学术会议
+      en: National Doctoral Academic Conference "Frontiers in Clinical Immunology and Interdisciplinary Forum", Peking University People's Hospital
+    location:
+      zh: 北京
+      en: Beijing
+    kind:
+      zh: 口头报告
+      en: Oral presentation

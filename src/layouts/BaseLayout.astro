@@ -1,0 +1,128 @@
+---
+import '../styles/global.css';
+import { site, emailBase64 } from '../lib/data';
+
+interface Props {
+  lang: 'zh' | 'en';
+  title: string;
+  description: string;
+  pathZh: string;
+  pathEn: string;
+}
+
+const { lang, title, description, pathZh, pathEn } = Astro.props;
+const isZh = lang === 'zh';
+
+const origin = Astro.site ?? new URL(Astro.url.origin);
+const abs = (path: string) => new URL(path, origin).href;
+
+const nav = isZh
+  ? [
+      { href: '/', label: '首页' },
+      { href: '/cv/', label: '简历' },
+      { href: '/publications/', label: '论文' },
+      { href: '/blog/', label: '博客' },
+      { href: '/#contact', label: '联系' },
+    ]
+  : [
+      { href: '/en/', label: 'Home' },
+      { href: '/en/cv/', label: 'CV' },
+      { href: '/en/publications/', label: 'Publications' },
+      { href: '/en/blog/', label: 'Blog' },
+      { href: '/en/#contact', label: 'Contact' },
+    ];
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => {
+  if (href.includes('#')) return false;
+  if (href === '/' || href === '/en/') return path === href;
+  return path.startsWith(href);
+};
+---
+
+<!doctype html>
+<html lang={isZh ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={abs(isZh ? pathZh : pathEn)} />
+    <link rel="alternate" hreflang="zh-CN" href={abs(pathZh)} />
+    <link rel="alternate" hreflang="en" href={abs(pathEn)} />
+    <link rel="alternate" hreflang="x-default" href={abs(pathZh)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={`${site.name.zh} · ${site.name.en}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(isZh ? pathZh : pathEn)} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="author" content={site.name.en} />
+  </head>
+  <body>
+    <header class="site-head no-print">
+      <div class="wrap">
+        <a class="brand" href={isZh ? '/' : '/en/'}>
+          <span class="brand-cn">{site.name.zh}</span>
+          <span>{site.name.en}</span>
+        </a>
+        <nav aria-label={isZh ? '主导航' : 'Main navigation'}>
+          {
+            nav.map((item) => (
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+          <span class="lang-switch">
+            {
+              isZh ? (
+                <a href={pathEn} hreflang="en" lang="en">
+                  EN
+                </a>
+              ) : (
+                <a href={pathZh} hreflang="zh-CN" lang="zh-CN">
+                  中文
+                </a>
+              )
+            }
+          </span>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>
+          © {new Date().getFullYear()} {site.name.zh} · {site.name.en}
+        </span>
+        <span>
+          <button class="email-reveal" type="button" data-m={emailBase64}>
+            {isZh ? '显示邮箱' : 'Show email'}
+          </button>
+          <span class="sep"> · </span>
+          <a href={site.links[0]?.url ?? '#'}>GitHub</a>
+          <span class="sep"> · </span>
+          {isZh ? '托管于 GitHub Pages' : 'Hosted on GitHub Pages'}
+        </span>
+      </div>
+    </footer>
+
+    <script is:inline>
+      for (const el of document.querySelectorAll('[data-m]')) {
+        el.addEventListener('click', () => {
+          const addr = atob(el.dataset.m);
+          const link = document.createElement('a');
+          link.href = 'mailto:' + addr;
+          link.textContent = addr;
+          el.replaceWith(link);
+        });
+      }
+    </script>
+  </body>
+</html>

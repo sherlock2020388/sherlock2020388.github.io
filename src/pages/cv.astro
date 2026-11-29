@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PubItem from '../components/PubItem.astro';
+import { site, cv, featured, stats } from '../lib/data';
+
+const title = `简历 CV｜${site.name.zh} ${site.name.en}`;
+const description = `${site.name.zh}的学术简历：教育与科研经历、代表性论文、荣誉与奖励、学术会议报告。`;
+---
+
+<BaseLayout lang="zh" title={title} description={description} pathZh="/cv/" pathEn="/en/cv/">
+  <div class="page-head">
+    <h1>简历</h1>
+    <p class="lead">{site.affiliation.zh}</p>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <h2>教育与科研经历</h2>
+    </div>
+
+    {cv.experience.map((row) => (
+      <div class="cv-row">
+        <div class="cv-date">{row.period}</div>
+        <div class="cv-main">
+          <p class="cv-org">{row.org.zh}</p>
+          <p class="cv-sub">{row.field.zh} · {row.role.zh}</p>
+        </div>
+      </div>
+    ))}
+
+    {cv.education.map((row) => (
+      <div class="cv-row">
+        <div class="cv-date">{row.period}</div>
+        <div class="cv-main">
+          <p class="cv-org">{row.org.zh}</p>
+          <p class="cv-sub">{row.field.zh} · {row.degree.zh}</p>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>代表性论文</h2>
+      <a class="more" href="/publications/">全部 {stats.total} 篇 →</a>
+    </div>
+    <ul class="publist">
+      {featured.map((pub) => <PubItem pub={pub} lang="zh" />)}
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>荣誉与奖励</h2>
+    </div>
+    {cv.honors.map((item) => (
+      <div class="cv-honor">
+        <span class="when">{item.year}</span>
+        <span>{item.text.zh}</span>
+      </div>
+    ))}
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>学术会议报告</h2>
+    </div>
+    {cv.talks.map((talk) => (
+      <div class="cv-row">
+        <div class="cv-date">{talk.date}</div>
+        <div class="cv-main">
+          <p class="cv-org">{talk.title.zh}</p>
+          <p class="cv-sub">{talk.venue.zh} · {talk.location.zh}</p>
+          <p class="cv-sub" style="color: var(--ink-3); font-size: 13px">{talk.kind.zh}</p>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <p class="no-print" style="margin-top: 48px; font-size: 13px; color: var(--ink-3)">
+    需要 PDF 版？在本页按 <kbd>Ctrl</kbd> + <kbd>P</kbd>（macOS 为 <kbd>⌘</kbd> + <kbd>P</kbd>），目标选择「另存为 PDF」即可得到一份排好版的简历。
+  </p>
+</BaseLayout>
