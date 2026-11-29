@@ -32,8 +32,14 @@ jobs:
         with:
           enablement: true
 
+      # 本机是 Windows，lockfile 里可能缺 Linux 平台的可选依赖（@rollup/rollup-linux-*），
+      # npm ci 会因此失败。退回到 npm install 让 npm 按当前平台重新解析。
       - name: Install dependencies
-        run: npm ci
+        run: |
+          npm ci --no-audit --no-fund || {
+            echo "::warning::npm ci 失败，改用 npm install 重新解析（常见原因：lockfile 由 Windows 生成）"
+            npm install --no-audit --no-fund
+          }
 
       - name: Build
         run: npm run build
@@ -52,6 +58,17 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # 用户站仓库在首次 push 时会被自动启用为「从分支发布」，
+      # 那样会把仓库根目录当网站发布。这里强制切到 GitHub Actions 源。
+      - name: Ensure Pages source is GitHub Actions
+        run: |
+          curl -sS -X PUT \
+            -H "Authorization: Bearer ${{ github.token }}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/pages" \
+            -d '{"build_type":"workflow"}' || true
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
