@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../lib/data';
+
+interface Props {
+  lang: 'zh' | 'en';
+}
+
+const { lang } = Astro.props;
+const isZh = lang === 'zh';
+
+const title = isZh ? `博客 Blog｜${site.name.zh} ${site.name.en}` : `Blog | Zhang Xin`;
+const description = isZh
+  ? '关于免疫学、生物信息与科研方法的短文。'
+  : 'Short notes on immunology, bioinformatics and research practice.';
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  pathZh="/blog/"
+  pathEn="/en/blog/"
+>
+  <div class="page-head">
+    <h1>{isZh ? '博客' : 'Blog'}</h1>
+    <p class="lead">
+      {isZh ? '关于免疫学、生物信息与科研方法的短文。' : 'Short notes on immunology, bioinformatics and research practice.'}
+    </p>
+  </div>
+
+  <section>
+    <div class="prose">
+      <p style="color: var(--ink-2)">
+        {
+          isZh
+            ? '目前还没有文章。第一篇通常是「为什么开始写」，或者一篇近期读文献的笔记。'
+            : 'No posts yet. The first one is usually a “why I write” note, or remarks on a paper I recently read.'
+        }
+      </p>
+    </div>
+  </section>
+</BaseLayout>

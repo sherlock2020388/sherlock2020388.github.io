@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PubItem from '../components/PubItem.astro';
+import { site, publications, stats } from '../lib/data';
+
+interface Props {
+  lang: 'zh' | 'en';
+}
+
+const { lang } = Astro.props;
+const isZh = lang === 'zh';
+
+const title = isZh
+  ? `论文 Publications｜${site.name.zh} ${site.name.en}`
+  : `Publications | Zhang Xin`;
+
+const description = isZh
+  ? `${site.name.zh}的发表论文列表，共 ${stats.total} 篇，其中共同第一作者 ${stats.cofirst} 篇。`
+  : `Publication list of Zhang Xin: ${stats.total} papers, ${stats.cofirst} as co-first author.`;
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  pathZh="/publications/"
+  pathEn="/en/publications/"
+>
+  <div class="page-head">
+    <h1>{isZh ? '论文' : 'Publications'}</h1>
+    <p class="lead">
+      {
+        isZh
+          ? `共 ${stats.total} 篇，其中共同第一作者 ${stats.cofirst} 篇。按发表年份倒序排列，每条都可通过 DOI 直达原文。`
+          : `${stats.total} papers, ${stats.cofirst} as co-first author. Sorted newest first; every entry links to the publisher via DOI.`
+      }
+    </p>
+  </div>
+
+  <ul class="publist list-block">
+    {publications.map((pub) => <PubItem pub={pub} lang={lang} />)}
+  </ul>
+</BaseLayout>

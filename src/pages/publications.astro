@@ -1,28 +1,5 @@
----
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PubItem from '../components/PubItem.astro';
-import { site, publications, stats } from '../lib/data';
-
-const title = `论文 Publications｜${site.name.zh} ${site.name.en}`;
-const description = `${site.name.zh}的发表论文列表，共 ${stats.total} 篇，其中共同第一作者 ${stats.cofirst} 篇。`;
+﻿---
+import Publications from '../views/Publications.astro';
 ---
 
-<BaseLayout
-  lang="zh"
-  title={title}
-  description={description}
-  pathZh="/publications/"
-  pathEn="/en/publications/"
->
-  <div class="page-head">
-    <h1>论文</h1>
-    <p class="lead">
-      共 {stats.total} 篇，其中共同第一作者 {stats.cofirst} 篇。按发表年份倒序排列，每条都可通过 DOI
-      直达原文。
-    </p>
-  </div>
-
-  <ul class="publist list-block">
-    {publications.map((pub) => <PubItem pub={pub} lang="zh" />)}
-  </ul>
-</BaseLayout>
+<Publications lang="zh" />

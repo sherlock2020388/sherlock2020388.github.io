@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PubItem from '../components/PubItem.astro';
+import { site, featured, stats, emailBase64 } from '../lib/data';
+
+interface Props {
+  lang: 'zh' | 'en';
+}
+
+const { lang } = Astro.props;
+const isZh = lang === 'zh';
+
+const title = isZh
+  ? `张昕 Zhang Xin｜${site.tagline.zh}`
+  : `Zhang Xin 张昕 | ${site.tagline.en}`;
+
+const description = isZh
+  ? `张昕（Zhang Xin），系统生物医学博士，中国科学院计算技术研究所与宁波市第二医院联合培养博士后。研究方向：免疫炎症调控机制、生物信息大数据整合分析。已发表论文 ${stats.total} 篇，其中共同第一作者 ${stats.cofirst} 篇。`
+  : `Zhang Xin, PhD in Systems Biomedicine, postdoctoral researcher at the Institute of Computing Technology, Chinese Academy of Sciences, and Ningbo No.2 Hospital. Research: immune-inflammatory regulation and integrative analysis of biomedical big data. ${stats.total} papers, ${stats.cofirst} as co-first author.`;
+---
+
+<BaseLayout lang={lang} title={title} description={description} pathZh="/" pathEn="/en/">
+  <div class="hero">
+    <img class="hero-photo" src={site.photo} alt={site.name.en} width="132" height="132" loading="eager" />
+    <div>
+      <h1>Zhang Xin</h1>
+      <p class="h1-cn">{isZh ? '张 昕' : '张昕'}</p>
+      <p class="role">{site.role[lang]}</p>
+      <p class="affiliation">{site.affiliation[lang]}</p>
+      <p class="tagline">{site.tagline[lang]}</p>
+    </div>
+  </div>
+
+  <section class="prose">
+    {isZh ? (
+      <>
+        <p>
+          我在北京大学获得系统生物医学博士学位，现于中国科学院计算技术研究所（博士后流动站）与宁波市第二医院（工作站）从事博士后研究。研究围绕肿瘤与炎症微环境中的免疫调控：
+          用实验手段解析巨噬细胞、T 细胞与肿瘤细胞之间的相互作用，同时用生物信息与多组学数据整合的方法，把这些机制放到更大的数据背景中检验。
+        </p>
+        <p>
+          已发表论文 <b>{stats.total}</b> 篇，其中共同第一作者 <b>{stats.cofirst}</b> 篇，见于{' '}
+          <i>Cancer Immunology Research</i>、<i>Molecular Therapy</i>、<i>European Journal of Immunology</i>
+          等期刊；另参与发表 <i>Nature Communications</i>、<i>Nature Chemical Biology</i>、<i>Gut</i>、<i>Advanced Science</i>{' '}
+          等工作，其中一篇入选期刊封面。
+        </p>
+      </>
+    ) : (
+      <>
+        <p>
+          I hold a PhD in Systems Biomedicine from Peking University and am currently a postdoctoral
+          researcher at the Institute of Computing Technology, Chinese Academy of Sciences (postdoctoral
+          station) and Ningbo No.2 Hospital (work station). My research centres on immune regulation in
+          tumour and inflammatory microenvironments: I dissect experimentally how macrophages, T cells and
+          tumour cells shape one another, and use integrative bioinformatics and multi-omics analysis to test
+          those mechanisms against larger datasets.
+        </p>
+        <p>
+          I have published <b>{stats.total}</b> papers, <b>{stats.cofirst}</b> of them as co-first author, in{' '}
+          <i>Cancer Immunology Research</i>, <i>Molecular Therapy</i> and{' '}
+          <i>European Journal of Immunology</i>. I have also contributed to work published in{' '}
+          <i>Nature Communications</i>, <i>Nature Chemical Biology</i>, <i>Gut</i> and <i>Advanced Science</i>,
+          one of which was selected as a journal cover.
+        </p>
+      </>
+    )}
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b>{stats.total}</b><span>{isZh ? '发表论文' : 'Papers'}</span></div>
+    <div class="stat"><b>{stats.cofirst}</b><span>{isZh ? '共同第一作者' : 'Co-first author'}</span></div>
+    <div class="stat"><b>{stats.covers}</b><span>{isZh ? '期刊封面论文' : 'Cover article'}</span></div>
+    <div class="stat"><b>2</b><span>{isZh ? '全国学术会议口头报告' : 'Talks at national meetings'}</span></div>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <h2>{isZh ? '代表性工作' : 'Selected publications'}</h2>
+      <a class="more" href={isZh ? '/publications/' : '/en/publications/'}>
+        {isZh ? `全部 ${stats.total} 篇` : `All ${stats.total} papers`} →
+      </a>
+    </div>
+    <ul class="publist">
+      {featured.map((pub) => <PubItem pub={pub} lang={lang} />)}
+    </ul>
+  </section>
+
+  <section id="contact">
+    <div class="section-head">
+      <h2>{isZh ? '联系方式' : 'Contact'}</h2>
+    </div>
+    <div class="prose">
+      <p>
+        {isZh ? '合作、审稿或学术交流，欢迎邮件联系：' : 'For collaboration, peer review or academic exchange, email me:'}{' '}
+        <button class="email-reveal" type="button" data-m={emailBase64}>
+          {isZh ? '点击显示邮箱' : 'Show email'}
+        </button>
+      </p>
+      <p style="color: var(--ink-3); font-size: 14px">
+        {site.location[lang]}
+        <span class="sep"> · </span>
+        {isZh ? '代码与站点源码在 ' : 'Source code on '}
+        <a href={site.links[0]?.url ?? '#'} target="_blank" rel="noopener noreferrer">GitHub</a>
+        {isZh ? ' 上公开。' : '.'}
+      </p>
+    </div>
+  </section>
+</BaseLayout>

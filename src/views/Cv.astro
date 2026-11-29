@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PubItem from '../components/PubItem.astro';
+import { site, cv, featured, stats } from '../lib/data';
+
+interface Props {
+  lang: 'zh' | 'en';
+}
+
+const { lang } = Astro.props;
+const isZh = lang === 'zh';
+
+const title = isZh ? `简历 CV｜${site.name.zh} ${site.name.en}` : `CV | Zhang Xin`;
+const description = isZh
+  ? `${site.name.zh}的学术简历：教育与科研经历、代表性论文、荣誉与奖励、学术会议报告。`
+  : `Academic CV of Zhang Xin: education and research experience, selected publications, honors and awards, conference presentations.`;
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  pathZh="/cv/"
+  pathEn="/en/cv/"
+>
+  <div class="page-head">
+    <h1>{isZh ? '简历' : 'CV'}</h1>
+    <p class="lead">{site.affiliation[lang]}</p>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <h2>{isZh ? '教育与科研经历' : 'Education & research experience'}</h2>
+    </div>
+
+    {
+      cv.experience.map((row) => (
+        <div class="cv-row">
+          <div class="cv-date">{isZh ? row.period : row.period_en}</div>
+          <div class="cv-main">
+            <p class="cv-org">{row.org[lang]}</p>
+            <p class="cv-sub">
+              {row.field[lang]} · {row.role[lang]}
+            </p>
+          </div>
+        </div>
+      ))
+    }
+
+    {
+      cv.education.map((row) => (
+        <div class="cv-row">
+          <div class="cv-date">{row.period}</div>
+          <div class="cv-main">
+            <p class="cv-org">{row.org[lang]}</p>
+            <p class="cv-sub">
+              {row.field[lang]} · {row.degree[lang]}
+            </p>
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>{isZh ? '代表性论文' : 'Selected publications'}</h2>
+      <a class="more" href={isZh ? '/publications/' : '/en/publications/'}>
+        {isZh ? `全部 ${stats.total} 篇` : `All ${stats.total} papers`} →
+      </a>
+    </div>
+    <ul class="publist">
+      {featured.map((pub) => <PubItem pub={pub} lang={lang} />)}
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>{isZh ? '荣誉与奖励' : 'Honors & awards'}</h2>
+    </div>
+    {
+      cv.honors.map((item) => (
+        <div class="cv-honor">
+          <span class="when">{item.year}</span>
+          <span>{item.text[lang]}</span>
+        </div>
+      ))
+    }
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>{isZh ? '学术会议报告' : 'Conference presentations'}</h2>
+    </div>
+    {
+      cv.talks.map((talk) => (
+        <div class="cv-row">
+          <div class="cv-date">{talk.date}</div>
+          <div class="cv-main">
+            <p class="cv-org">{talk.title[lang]}</p>
+            <p class="cv-sub">
+              {talk.venue[lang]} · {talk.location[lang]}
+            </p>
+            <p class="cv-sub" style="color: var(--ink-3); font-size: 13px">
+              {talk.kind[lang]}
+            </p>
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <p class="no-print" style="margin-top: 48px; font-size: 13px; color: var(--ink-3)">
+    {
+      isZh ? (
+        <>需要 PDF 版？在本页按 <kbd>Ctrl</kbd> + <kbd>P</kbd>（macOS 为 <kbd>⌘</kbd> + <kbd>P</kbd>），目标选择「另存为 PDF」即可。</>
+      ) : (
+        <>Need a PDF? Press <kbd>Ctrl</kbd> + <kbd>P</kbd> (<kbd>⌘</kbd> + <kbd>P</kbd> on macOS) and choose “Save as PDF”.</>
+      )
+    }
+  </p>
+</BaseLayout>

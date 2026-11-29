@@ -15,6 +15,12 @@ const cnNumbers = [
 ];
 const cn = (n: number) => cnNumbers[n - 1] ?? String(n);
 
+const ordinal = (n: number) => {
+  const suffix = ['th', 'st', 'nd', 'rd'];
+  const value = n % 100;
+  return `${n}${suffix[(value - 20) % 10] ?? suffix[value] ?? suffix[0]}`;
+};
+
 const roleLabel =
   pub.authorship === 'cofirst'
     ? isZh
@@ -22,7 +28,7 @@ const roleLabel =
       : `Co-first author (rank ${pub.rank})`
     : isZh
       ? `第${cn(pub.rank)}作者`
-      : `Author ${pub.rank}`;
+      : `${ordinal(pub.rank)} author`;
 
 // 页码区间用 en dash，符合期刊引用惯例
 const pageRange = pub.pages.replace(/^(\d+)-(\d+)$/, '$1–$2');
@@ -44,7 +50,7 @@ const citation = pub.volume
     <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer">{pub.title}</a>
   </h3>
 
-  {pub.zh_gloss && <p class="pub-gloss">{pub.zh_gloss}</p>}
+  {isZh && pub.zh_gloss && <p class="pub-gloss">{pub.zh_gloss}</p>}
 
   <div class="pub-links">
     <span style="color: var(--ink-3)">{citation}</span>
